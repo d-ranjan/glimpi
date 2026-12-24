@@ -29,7 +29,7 @@ wayland-protocols = { version = "0.32", features = ["client", "staging"] }
 wayland-protocols-wlr = { version = "0.3", features = ["client"] }
 
 [patch.crates-io]
-# Version 0.4.8 with one change, for round corners. See README.md, Notes.
+# Version 0.4.8 with one change, for round corners. See docs/building.md, Notes.
 softbuffer = { path = "vendor/softbuffer" }
 
 [build-dependencies]

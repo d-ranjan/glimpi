@@ -1,7 +1,7 @@
 # Keeps the `site` branch equal to website/ on master, with the files at its
 # top level (Hostinger's Git deployment copies a whole branch into the site's
 # folder) and a version on the stylesheet and logo links
-# (README.md, The website).
+# (docs/building.md, The website).
 name: Website branch
 
 on:
