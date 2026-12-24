@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- The dark picture for GitHub's Social preview. Open in Chrome at 1280x640 and save as share-card-dark.png. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Glimpi share card, dark</title>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    position: relative; width: 1280px; height: 640px; overflow: hidden;
+    font-family: "Segoe UI", "Nunito Sans", system-ui, sans-serif; color: #edf0ef;
+    background: radial-gradient(circle at 72% 45%, #1f4442, #141819 62%);
+  }
+  .text { position: absolute; left: 80px; top: 152px; width: 460px; }
+  .brand { display: flex; align-items: center; gap: 20px; font-size: 52px; font-weight: 700; }
+  .brand img { width: 84px; height: 84px; }
+  h1 { margin-top: 38px; font-size: 50px; line-height: 1.14; letter-spacing: -.02em; }
+  p { margin-top: 24px; font-size: 27px; line-height: 1.4; color: #a3adad; }
+  .screen { position: absolute; left: 592px; top: 132px; width: 608px; border: 14px solid #0b0d0e; border-radius: 26px; box-shadow: 0 0 0 2px #3a4445, 0 24px 60px rgba(0, 0, 0, .5); }
+</style>
+<div class="text">
+  <div class="brand"><img src="../website/logo.svg" alt="">Glimpi</div>
+  <h1>Screenshots for your Raspberry Pi</h1>
+  <p>Free, and installed<br>with a double-click.</p>
+</div>
+<img class="screen" src="../website/img/panel.png" alt="">
+</html>
