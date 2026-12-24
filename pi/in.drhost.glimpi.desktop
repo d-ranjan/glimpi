@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Glimpi
+Comment=Take a picture of the screen
+Exec=@FOLDER@/glimpi
+Icon=@FOLDER@/app.svg
+Terminal=false
+Categories=Utility;

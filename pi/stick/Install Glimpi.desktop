@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Glimpi
+Comment=Put the Glimpi app on this computer
+Icon=system-software-install
+# %k is this file's folder in Raspberry Pi's file manager, but the file itself in
+# others. It arrives in pieces if the name has spaces, so "$*" joins them again.
+Exec=sh -c "here=\\"\\$*\\"; [ -d \\"\\$here\\" ] || here=\\$(dirname \\"\\$here\\"); exec sh \\"\\$here/files/start.sh\\"" sh %k
+Terminal=false

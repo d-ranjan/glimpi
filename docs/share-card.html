@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- The picture shown for a shared link. Open in Chrome at 1200x630 and save as website/share/home.png (README, The website). -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Glimpi share card</title>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    position: relative; width: 1200px; height: 630px; overflow: hidden;
+    font-family: "Segoe UI", "Nunito Sans", system-ui, sans-serif; color: #1d2526;
+    background: linear-gradient(200deg, #f9d3b4, #fff8f2 70%);
+  }
+  .text { position: absolute; left: 68px; top: 150px; width: 440px; }
+  .brand { display: flex; align-items: center; gap: 20px; font-size: 52px; font-weight: 700; }
+  .brand img { width: 84px; height: 84px; }
+  h1 { margin-top: 38px; font-size: 50px; line-height: 1.14; letter-spacing: -.02em; }
+  p { margin-top: 24px; font-size: 27px; line-height: 1.4; color: #4c5859; }
+  .screen { position: absolute; left: 556px; top: 136px; width: 584px; border: 14px solid #17191a; border-radius: 26px; box-shadow: 0 24px 60px rgba(60, 30, 10, .3); }
+</style>
+<div class="text">
+  <div class="brand"><img src="../website/logo.svg" alt="">Glimpi</div>
+  <h1>Screenshots for your Raspberry Pi</h1>
+  <p>Free, and installed<br>with a double-click.</p>
+</div>
+<img class="screen" src="../website/img/panel.png" alt="">
+</html>

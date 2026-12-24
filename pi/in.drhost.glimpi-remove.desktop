@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Remove Glimpi
+Comment=Take the Glimpi app off this computer
+Exec=@FOLDER@/glimpi --remove
+Icon=@FOLDER@/app.svg
+Terminal=false
+Categories=Settings;

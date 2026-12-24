@@ -1,0 +1,39 @@
+[package]
+name = "glimpi"
+version = "0.1.0"
+edition = "2024"
+description = "A small, friendly screenshot app for Raspberry Pi OS"
+license = "GPL-3.0-only"
+homepage = "https://glimpi.drhost.in"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+png = "0.18"
+# No accessibility or system tray: the Pi 3B+ has 1 GB of memory. Drawn by the
+# processor, because starting the graphics chip takes longer than all the drawing.
+slint = { version = "1.19.1", default-features = false, features = [
+    "std",
+    "compat-1-2",
+    "backend-winit",
+    "renderer-software",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Finds fontconfig when the app starts, so building on Windows needs no Pi files.
+# Must be the same version of fontique that slint uses.
+fontique = { version = "0.12", features = ["fontconfig-dlopen"] }
+# For pictures of one window. Slint already uses all four.
+rustix = { version = "1", features = ["event", "fs"] }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+
+[patch.crates-io]
+# Version 0.4.8 with one change, for round corners. See README.md, Notes.
+softbuffer = { path = "vendor/softbuffer" }
+
+[build-dependencies]
+slint-build = "1.19.1"
+
+[profile.release]
+strip = true

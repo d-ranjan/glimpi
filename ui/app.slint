@@ -1,0 +1,950 @@
+// The windows: Panel takes the picture (after GNOME's screenshot panel),
+// ChooserWindow asks which window to take it of,
+// ResultWindow shows it (after KDE's Spectacle), SettingsWindow keeps the choices,
+// SetupWindow installs the app.
+// Made for an 800x480 screen.
+
+global Theme {
+    out property <color> panel: #2b2b2e;
+    out property <color> button: #434348;
+    out property <color> hover: #4d4d53;
+    out property <color> selected: #5c5c63;
+    out property <color> pressed: #74747c;
+    out property <color> close: #1b1b1d;
+    out property <color> danger: #b3363a;
+    out property <color> on: #2f8f8b;
+    out property <color> text: white;
+    out property <color> quiet: #c9c9cf;
+    out property <color> warning: #ffc9a3;
+}
+
+component PressArea inherits Rectangle {
+    in property <bool> selected;
+    in property <color> base: transparent;
+    in property <color> hover: Theme.hover;
+    callback clicked <=> touch.clicked;
+
+    background: touch.pressed ? Theme.pressed
+        : selected ? Theme.selected
+        : touch.has-hover ? hover
+        : base;
+
+    touch := TouchArea { mouse-cursor: pointer; }
+
+    @children
+}
+
+component Icon inherits Image {
+    in property <length> size: 24px;
+    width: size;
+    height: size;
+    colorize: Theme.text;
+}
+
+component RoundButton inherits PressArea {
+    in property <image> icon;
+    width: 34px;
+    height: 34px;
+    border-radius: self.width / 2;
+    base: Theme.close;
+
+    Icon { source: root.icon; size: 18px; }
+}
+
+component CloseButton inherits RoundButton {
+    icon: @image-url("icons/close.svg");
+}
+
+// A picture in the middle, never bigger than it is. The program shrinks big ones
+// to `width` and `height` first, because it does that better than Slint.
+component Preview inherits Rectangle {
+    in property <image> source;
+
+    Image {
+        source: root.source;
+        image-fit: contain;
+        width: min(root.width, self.source.width * 1px);
+        height: min(root.height, self.source.height * 1px);
+    }
+}
+
+// A big tile: icon above, word below.
+component Tile inherits PressArea {
+    in property <image> icon;
+    in property <string> label;
+    height: 70px;
+    border-radius: 14px;
+
+    VerticalLayout {
+        alignment: center;
+        spacing: 5px;
+        HorizontalLayout {
+            alignment: center;
+            Icon { source: root.icon; size: 26px; }
+        }
+        Text {
+            text: root.label;
+            color: Theme.text;
+            font-size: 14px;
+            horizontal-alignment: center;
+        }
+    }
+}
+
+// A small rounded button: icon and word side by side.
+component Pill inherits PressArea {
+    in property <image> icon;
+    in property <string> label;
+    in property <bool> opens-list;
+    width: 88px;
+    height: 44px;
+    border-radius: 22px;
+
+    HorizontalLayout {
+        alignment: center;
+        spacing: 7px;
+        VerticalLayout {
+            alignment: center;
+            Icon { source: root.icon; size: 20px; }
+        }
+        Text {
+            text: root.label;
+            color: Theme.text;
+            font-size: 14px;
+            vertical-alignment: center;
+        }
+        if root.opens-list: VerticalLayout {
+            alignment: center;
+            Icon { source: @image-url("icons/down.svg"); size: 14px; }
+        }
+    }
+}
+
+// The answers to choose from, over everything else in the window. Drawn in the
+// window itself, so it must fit there. Clicking beside it closes it.
+component ChoiceList inherits Rectangle {
+    in property <[string]> choices;
+    in property <int> current;
+    // Where the list goes, if there is room.
+    in property <length> list-x;
+    in property <length> list-y;
+    in property <length> list-width;
+    out property <length> list-height: choices.length * 38px + 10px;
+    callback chosen(index: int);
+    callback closed();
+
+    TouchArea { clicked => { root.closed(); } }
+
+    Rectangle {
+        x: root.list-x;
+        y: max(6px, min(root.list-y, root.height - self.height - 6px));
+        width: root.list-width;
+        height: root.list-height;
+        background: Theme.close;
+        border-width: 1px;
+        border-color: Theme.selected;
+        border-radius: 14px;
+
+        // The gaps between the answers do nothing.
+        TouchArea { }
+
+        for choice[index] in root.choices: PressArea {
+            x: 5px;
+            y: 5px + index * 38px;
+            width: parent.width - 10px;
+            height: 38px;
+            border-radius: 10px;
+            clicked => { root.chosen(index); }
+
+            HorizontalLayout {
+                padding-left: 10px;
+                padding-right: 8px;
+                Text {
+                    text: choice;
+                    color: Theme.text;
+                    font-size: 14px;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                if index == root.current: VerticalLayout {
+                    alignment: center;
+                    Icon { source: @image-url("icons/check.svg"); size: 18px; }
+                }
+            }
+        }
+    }
+}
+
+component ActionButton inherits PressArea {
+    in property <image> icon;
+    in property <string> label;
+    in property <color> ink: Theme.text;
+    height: 48px;
+    border-radius: 12px;
+    base: Theme.button;
+
+    HorizontalLayout {
+        padding-left: 14px;
+        padding-right: 10px;
+        spacing: 10px;
+        VerticalLayout {
+            alignment: center;
+            Icon { source: root.icon; size: 22px; colorize: root.ink; }
+        }
+        Text {
+            text: root.label;
+            color: root.ink;
+            font-size: 15px;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+    }
+}
+
+component ShutterButton inherits Rectangle {
+    callback clicked <=> touch.clicked;
+    width: 64px;
+    height: 64px;
+    border-radius: self.width / 2;
+    border-width: 3px;
+    border-color: white;
+
+    Rectangle {
+        width: touch.pressed ? 46px : 52px;
+        height: self.width;
+        border-radius: self.width / 2;
+        background: touch.has-hover ? #dcdce0 : white;
+    }
+
+    touch := TouchArea { mouse-cursor: pointer; }
+}
+
+export enum CaptureMode { area, window, screen }
+
+export component Panel inherits Window {
+    // Shown under the buttons when something went wrong.
+    in property <string> message;
+    // Not every desktop gives out pictures of single windows.
+    in property <bool> can-take-windows;
+    in-out property <CaptureMode> mode: area;
+    in-out property <int> delay-seconds: 0;
+    in-out property <bool> pointer: false;
+    callback take-picture();
+    callback open-settings();
+    callback dismiss();
+
+    property <length> tile-width: can-take-windows ? 101px : 156px;
+    property <bool> choosing-delay: false;
+
+    title: "Glimpi";
+    icon: @image-url("icons/app.svg");
+    no-frame: true;
+    background: transparent;
+    width: 347px;
+    height: message == "" ? 220px : 252px;
+
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape || event.text == Key.Return) {
+                if (root.choosing-delay) {
+                    root.choosing-delay = false;
+                    return accept;
+                }
+            }
+            if (event.text == Key.Escape) {
+                root.dismiss();
+                return accept;
+            }
+            if (event.text == Key.Return) {
+                root.take-picture();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    Rectangle {
+        background: Theme.panel;
+        border-radius: 24px;
+
+        VerticalLayout {
+            padding: 14px;
+            spacing: 12px;
+            alignment: start;
+
+            HorizontalLayout {
+                padding-left: 4px;
+                spacing: 8px;
+                VerticalLayout {
+                    alignment: center;
+                    Image {
+                        source: @image-url("icons/app.svg");
+                        width: 26px;
+                        height: 26px;
+                    }
+                }
+                Text {
+                    text: "Glimpi";
+                    color: Theme.text;
+                    font-size: 16px;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                RoundButton {
+                    icon: @image-url("icons/settings.svg");
+                    clicked => { root.open-settings(); }
+                }
+                CloseButton { clicked => { root.dismiss(); } }
+            }
+
+            HorizontalLayout {
+                spacing: 8px;
+                Tile {
+                    icon: @image-url("icons/area.svg");
+                    label: "Area";
+                    width: root.tile-width;
+                    selected: root.mode == CaptureMode.area;
+                    clicked => { root.mode = CaptureMode.area; }
+                }
+                if root.can-take-windows: Tile {
+                    icon: @image-url("icons/window.svg");
+                    label: "Window";
+                    width: root.tile-width;
+                    selected: root.mode == CaptureMode.window;
+                    clicked => { root.mode = CaptureMode.window; }
+                }
+                Tile {
+                    icon: @image-url("icons/screen.svg");
+                    label: "Whole screen";
+                    width: root.tile-width;
+                    selected: root.mode == CaptureMode.screen;
+                    clicked => { root.mode = CaptureMode.screen; }
+                }
+            }
+
+            HorizontalLayout {
+                alignment: space-between;
+                VerticalLayout {
+                    alignment: center;
+                    delay := Pill {
+                        icon: @image-url("icons/clock.svg");
+                        label: root.delay-seconds == 0 ? "Now" : root.delay-seconds + " s";
+                        opens-list: true;
+                        selected: root.delay-seconds > 0;
+                        clicked => { root.choosing-delay = true; }
+                    }
+                }
+                ShutterButton { clicked => { root.take-picture(); } }
+                VerticalLayout {
+                    alignment: center;
+                    Pill {
+                        // The desktop leaves the pointer out of window pictures.
+                        visible: root.mode != CaptureMode.window;
+                        icon: @image-url("icons/pointer.svg");
+                        label: root.pointer ? "On" : "Off";
+                        selected: root.pointer;
+                        clicked => { root.pointer = !root.pointer; }
+                    }
+                }
+            }
+
+            if root.message != "": Text {
+                text: root.message;
+                color: Theme.warning;
+                font-size: 13px;
+                horizontal-alignment: center;
+                overflow: elide;
+            }
+        }
+    }
+
+    // Opens upwards, because the clock is at the bottom.
+    if root.choosing-delay: ChoiceList {
+        choices: ["Now", "5 s", "10 s"];
+        current: root.delay-seconds / 5;
+        list-x: delay.absolute-position.x;
+        list-y: delay.absolute-position.y - self.list-height - 4px;
+        list-width: 112px;
+        chosen(index) => {
+            root.delay-seconds = index * 5;
+            root.choosing-delay = false;
+        }
+        closed => { root.choosing-delay = false; }
+    }
+}
+
+export struct WindowChoice { id: string, title: string, picture: image }
+
+export component ChooserWindow inherits Window {
+    in property <[WindowChoice]> windows;
+    callback chosen(id: string);
+    callback dismiss();
+
+    property <length> gap: 12px;
+    property <length> card-width: (list.width - 2 * gap) / 3;
+    property <length> card-height: 134px;
+    // The room for each window's picture.
+    out property <length> preview-width: card-width - 16px;
+    out property <length> preview-height: 94px;
+
+    title: "Glimpi";
+    icon: @image-url("icons/app.svg");
+    no-frame: true;
+    background: transparent;
+    width: 640px;
+    height: windows.length > 3 ? 358px : 212px;
+
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                root.dismiss();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    Rectangle {
+        background: Theme.panel;
+        border-radius: 24px;
+
+        VerticalLayout {
+            padding: 16px;
+            spacing: 12px;
+
+            HorizontalLayout {
+                padding-left: 4px;
+                Text {
+                    text: "Which window?";
+                    color: Theme.text;
+                    font-size: 16px;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                CloseButton { clicked => { root.dismiss(); } }
+            }
+
+            list := Flickable {
+                content-width: self.width;
+                content-height: ceil(root.windows.length / 3) * (root.card-height + root.gap) - root.gap;
+
+                for window[index] in root.windows: PressArea {
+                    x: mod(index, 3) * (root.card-width + root.gap);
+                    y: floor(index / 3) * (root.card-height + root.gap);
+                    width: root.card-width;
+                    height: root.card-height;
+                    border-radius: 12px;
+                    base: Theme.button;
+                    clicked => { root.chosen(window.id); }
+
+                    VerticalLayout {
+                        padding: 8px;
+                        spacing: 6px;
+                        Preview {
+                            source: window.picture;
+                            width: root.preview-width;
+                            height: root.preview-height;
+                        }
+                        Text {
+                            text: window.title;
+                            color: Theme.text;
+                            font-size: 13px;
+                            horizontal-alignment: center;
+                            overflow: elide;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Shows that there are more windows below.
+        if list.content-height > list.height: Rectangle {
+            x: parent.width - 11px;
+            y: 62px + (list.height - self.height) * (-list.content-y / (list.content-height - list.height));
+            width: 5px;
+            height: list.height * (list.height / list.content-height);
+            border-radius: 2.5px;
+            background: Theme.pressed;
+        }
+    }
+}
+
+export component ResultWindow inherits Window {
+    in property <image> picture;
+    in property <string> path;
+    // The folder it is in, the way people say it.
+    in property <string> folder;
+    in property <string> message;
+    // The room for the picture.
+    out property <length> preview-width: frame.width;
+    out property <length> preview-height: frame.height;
+    in-out property <bool> confirming: false;
+    callback take-another();
+    callback open-folder();
+    callback delete();
+    callback dismiss();
+
+    title: "Glimpi";
+    icon: @image-url("icons/app.svg");
+    no-frame: true;
+    background: transparent;
+    width: 640px;
+    height: 330px;
+
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                root.dismiss();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    Rectangle {
+        background: Theme.panel;
+        border-radius: 24px;
+
+        VerticalLayout {
+            padding: 16px;
+            spacing: 12px;
+
+            HorizontalLayout {
+                padding-left: 4px;
+                Text {
+                    text: root.message == "" ? "Saved in " + root.folder : root.message;
+                    color: root.message == "" ? Theme.text : Theme.warning;
+                    font-size: 16px;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                    overflow: elide;
+                }
+                CloseButton { clicked => { root.dismiss(); } }
+            }
+
+            HorizontalLayout {
+                spacing: 16px;
+                frame := Preview {
+                    source: root.picture;
+                    horizontal-stretch: 1;
+                    background: Theme.close;
+                    border-radius: 12px;
+                    clip: true;
+                }
+
+                VerticalLayout {
+                    width: 176px;
+                    spacing: 10px;
+                    alignment: start;
+
+                    if !root.confirming: ActionButton {
+                        icon: @image-url("icons/camera.svg");
+                        label: "Take another";
+                        base: white;
+                        hover: #dcdce0;
+                        ink: Theme.panel;
+                        clicked => { root.take-another(); }
+                    }
+                    if !root.confirming: ActionButton {
+                        icon: @image-url("icons/folder.svg");
+                        label: "Open folder";
+                        clicked => { root.open-folder(); }
+                    }
+                    if !root.confirming: ActionButton {
+                        icon: @image-url("icons/trash.svg");
+                        label: "Delete";
+                        clicked => { root.confirming = true; }
+                    }
+
+                    if root.confirming: Text {
+                        text: "Delete this picture?";
+                        color: Theme.text;
+                        font-size: 15px;
+                        height: 30px;
+                        vertical-alignment: center;
+                    }
+                    if root.confirming: ActionButton {
+                        icon: @image-url("icons/trash.svg");
+                        label: "Yes, delete";
+                        base: Theme.danger;
+                        hover: #c8474b;
+                        clicked => { root.delete(); }
+                    }
+                    // Last, where "Delete" was, so a double-click deletes nothing.
+                    if root.confirming: ActionButton {
+                        icon: @image-url("icons/close.svg");
+                        label: "Keep it";
+                        clicked => { root.confirming = false; }
+                    }
+                }
+            }
+        }
+    }
+}
+
+component TextButton inherits PressArea {
+    in property <string> label;
+    in property <color> ink: Theme.text;
+    width: 150px;
+    height: 48px;
+    border-radius: 12px;
+    base: Theme.button;
+
+    Text {
+        text: root.label;
+        color: root.ink;
+        font-size: 16px;
+    }
+}
+
+// A question on the left, its answer on the right.
+component SettingRow inherits HorizontalLayout {
+    in property <string> label;
+    height: 40px;
+
+    Text {
+        text: root.label;
+        color: Theme.text;
+        font-size: 15px;
+        vertical-alignment: center;
+        horizontal-stretch: 1;
+    }
+
+    @children
+}
+
+// Shows the answer, and lets the person choose another one.
+component AnswerButton inherits PressArea {
+    in property <string> label;
+    in property <image> icon: @image-url("icons/down.svg");
+    width: 230px;
+    border-radius: 12px;
+    base: Theme.button;
+
+    HorizontalLayout {
+        padding-left: 14px;
+        padding-right: 12px;
+        spacing: 8px;
+        Text {
+            text: root.label;
+            color: Theme.text;
+            font-size: 14px;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+            overflow: elide;
+        }
+        VerticalLayout {
+            alignment: center;
+            Icon { source: root.icon; size: 18px; }
+        }
+    }
+}
+
+component Switch inherits Rectangle {
+    in property <bool> on;
+    callback clicked <=> touch.clicked;
+    width: 48px;
+
+    Rectangle {
+        height: 28px;
+        border-radius: 14px;
+        background: root.on ? Theme.on : touch.has-hover ? Theme.hover : Theme.button;
+
+        Rectangle {
+            x: root.on ? parent.width - self.width - 3px : 3px;
+            width: 22px;
+            height: 22px;
+            border-radius: 11px;
+            background: white;
+        }
+    }
+
+    touch := TouchArea { mouse-cursor: pointer; }
+}
+
+enum SettingList { none, mode, delay }
+
+export component SettingsWindow inherits Window {
+    in property <string> version;
+    in property <string> message;
+    in property <bool> can-take-windows;
+    // Where pictures go: the whole path, and the way people say it.
+    in-out property <string> folder;
+    in property <string> folder-label;
+    // True while the window that asks for a folder is open.
+    in property <bool> choosing;
+    in-out property <CaptureMode> mode;
+    in-out property <int> delay-seconds;
+    in-out property <bool> pointer;
+    callback changed();
+    callback choose-folder();
+    callback open-website();
+    callback dismiss();
+
+    title: "Glimpi";
+    icon: @image-url("icons/app.svg");
+    no-frame: true;
+    background: transparent;
+    width: 400px;
+    height: 334px;
+
+    property <SettingList> open: SettingList.none;
+    property <[string]> mode-names: can-take-windows ? ["Area", "Window", "Whole screen"] : ["Area", "Whole screen"];
+    property <[string]> delay-names: ["No", "5 seconds", "10 seconds"];
+    property <int> mode-index: mode == CaptureMode.area ? 0 : mode-names.length == 3 && mode == CaptureMode.window ? 1 : mode-names.length - 1;
+
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                if (root.open != SettingList.none) {
+                    root.open = SettingList.none;
+                } else {
+                    root.dismiss();
+                }
+                return accept;
+            }
+            reject
+        }
+    }
+
+    Rectangle {
+        background: Theme.panel;
+        border-radius: 24px;
+
+        VerticalLayout {
+            padding: 16px;
+            spacing: 10px;
+
+            HorizontalLayout {
+                spacing: 10px;
+                // Not a cross: that closes the app, and this goes back to the panel.
+                RoundButton {
+                    icon: @image-url("icons/back.svg");
+                    clicked => { root.dismiss(); }
+                }
+                Text {
+                    text: root.message == "" ? "Settings" : root.message;
+                    color: root.message == "" ? Theme.text : Theme.warning;
+                    font-size: 16px;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                    overflow: elide;
+                }
+            }
+
+            SettingRow {
+                label: "Save in";
+                AnswerButton {
+                    label: root.choosing ? "Choosing a folder" : root.folder-label;
+                    icon: @image-url("icons/folder.svg");
+                    clicked => {
+                        if (!root.choosing) {
+                            root.choose-folder();
+                        }
+                    }
+                }
+            }
+
+            SettingRow {
+                label: "Start with";
+                mode-button := AnswerButton {
+                    label: root.mode-names[root.mode-index];
+                    clicked => { root.open = SettingList.mode; }
+                }
+            }
+
+            SettingRow {
+                label: "Wait first";
+                delay-button := AnswerButton {
+                    label: root.delay-names[root.delay-seconds / 5];
+                    clicked => { root.open = SettingList.delay; }
+                }
+            }
+
+            SettingRow {
+                label: "Show pointer";
+                Switch {
+                    on: root.pointer;
+                    clicked => { root.pointer = !root.pointer; root.changed(); }
+                }
+            }
+
+            Rectangle { height: 1px; background: Theme.button; }
+
+            HorizontalLayout {
+                height: 36px;
+                Text {
+                    text: "Version " + root.version;
+                    color: Theme.quiet;
+                    font-size: 14px;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                PressArea {
+                    width: 146px;
+                    border-radius: 12px;
+                    clicked => { root.open-website(); }
+                    Text {
+                        text: "Look for updates";
+                        color: Theme.text;
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+    }
+
+    if root.open == SettingList.mode: ChoiceList {
+        choices: root.mode-names;
+        current: root.mode-index;
+        list-x: mode-button.absolute-position.x;
+        list-y: mode-button.absolute-position.y + mode-button.height + 4px;
+        list-width: mode-button.width;
+        chosen(index) => {
+            root.mode = index == 0 ? CaptureMode.area
+                : index == root.mode-names.length - 1 ? CaptureMode.screen
+                : CaptureMode.window;
+            root.open = SettingList.none;
+            root.changed();
+        }
+        closed => { root.open = SettingList.none; }
+    }
+    if root.open == SettingList.delay: ChoiceList {
+        choices: root.delay-names;
+        current: root.delay-seconds / 5;
+        list-x: delay-button.absolute-position.x;
+        list-y: delay-button.absolute-position.y + delay-button.height + 4px;
+        list-width: delay-button.width;
+        chosen(index) => {
+            root.delay-seconds = index * 5;
+            root.open = SettingList.none;
+            root.changed();
+        }
+        closed => { root.open = SettingList.none; }
+    }
+}
+
+export enum SetupStage { offer-install, offer-update, offer-remove, installed, removed, failed }
+
+// Installs, updates and removes the app.
+export component SetupWindow inherits Window {
+    in property <SetupStage> stage: SetupStage.offer-install;
+    in property <string> problem;
+    in property <string> version;
+    // Empty if nothing is installed, or a version from before this was kept.
+    in property <string> installed-version;
+    callback install();
+    callback remove();
+    callback open-app();
+    callback dismiss();
+
+    // The white button on the left; the plain one is beside it.
+    property <string> main-label:
+        stage == SetupStage.offer-install ? "Install"
+        : stage == SetupStage.offer-update ? (installed-version == version ? "Install again" : "Update")
+        : stage == SetupStage.offer-remove ? "Keep it"
+        : stage == SetupStage.installed ? "Open it"
+        : "Close";
+    property <string> other-label:
+        stage == SetupStage.offer-install ? "Not now"
+        : stage == SetupStage.offer-update || stage == SetupStage.offer-remove ? "Remove"
+        : stage == SetupStage.installed ? "Close"
+        : "";
+
+    title: "Glimpi";
+    icon: @image-url("icons/app.svg");
+    no-frame: true;
+    background: transparent;
+    width: 440px;
+    height: 250px;
+
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                root.dismiss();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    Rectangle {
+        background: Theme.panel;
+        border-radius: 24px;
+
+        VerticalLayout {
+            padding: 22px;
+            spacing: 10px;
+
+            HorizontalLayout {
+                alignment: center;
+                Image {
+                    source: @image-url("icons/app.svg");
+                    width: 56px;
+                    height: 56px;
+                }
+            }
+            Text {
+                text: root.stage == SetupStage.offer-install ? "Install Glimpi " + root.version + "?"
+                    : root.stage == SetupStage.offer-update ? (root.installed-version == root.version ? "Glimpi is already installed" : "Update Glimpi?")
+                    : root.stage == SetupStage.offer-remove ? "Remove Glimpi?"
+                    : root.stage == SetupStage.installed ? "Glimpi " + root.version + " is installed"
+                    : root.stage == SetupStage.removed ? "Glimpi is removed"
+                    : "That did not work";
+                color: Theme.text;
+                font-size: 20px;
+                horizontal-alignment: center;
+            }
+            Text {
+                text: root.stage == SetupStage.offer-install ? "It takes pictures of your screen."
+                    : root.stage == SetupStage.offer-update ? (root.installed-version == "" ? "This is version " + root.version + "."
+                        : root.installed-version == root.version ? "You have this version, " + root.version + "."
+                        : "You have version " + root.installed-version + ". This is version " + root.version + ".")
+                    : root.stage == SetupStage.offer-remove ? "Your pictures will be kept."
+                    : root.stage == SetupStage.installed ? "Find it in the menu, under Accessories."
+                    : root.stage == SetupStage.removed ? "Your pictures are still there."
+                    : root.problem;
+                color: root.stage == SetupStage.failed ? Theme.warning : Theme.quiet;
+                font-size: 15px;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                wrap: word-wrap;
+                vertical-stretch: 1;
+            }
+            HorizontalLayout {
+                alignment: center;
+                spacing: 12px;
+                TextButton {
+                    label: root.main-label;
+                    base: white;
+                    hover: #dcdce0;
+                    ink: Theme.panel;
+                    clicked => {
+                        if (root.stage == SetupStage.offer-install || root.stage == SetupStage.offer-update) {
+                            root.install();
+                        } else if (root.stage == SetupStage.installed) {
+                            root.open-app();
+                        } else {
+                            root.dismiss();
+                        }
+                    }
+                }
+                if root.other-label != "": TextButton {
+                    label: root.other-label;
+                    clicked => {
+                        if (root.stage == SetupStage.offer-update || root.stage == SetupStage.offer-remove) {
+                            root.remove();
+                        } else {
+                            root.dismiss();
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

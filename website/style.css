@@ -1,0 +1,186 @@
+/* Glimpi website. Laid out like wireferry.drhost.in; the teal is the app icon's,
+   the warm tones come from the drawn sunset in the pictures (docs/scene.svg). */
+:root {
+  --accent: #1f7c78;
+  --accent-hover: #176460;
+  --accent-text: #1a6e6a;
+  --warm: #fbe3cf;
+  --bg: #ffffff;
+  --bg-alt: #f8f6f3;
+  --text: #1d2526;
+  --muted: #586465;
+  --line: #e6e2dc;
+  --shadow: 0 1px 2px rgba(40, 30, 20, .06), 0 14px 34px rgba(40, 30, 20, .14);
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #26807c;
+    --accent-hover: #2f8f8b;
+    --accent-text: #7fd1cb;
+    --warm: #3d2a26;
+    --bg: #141819;
+    --bg-alt: #1a1f20;
+    --text: #edf0ef;
+    --muted: #a3adad;
+    --line: #2c3334;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px rgba(0, 0, 0, .4);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0;
+  font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Nunito Sans", "Noto Sans", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; }
+a { color: var(--accent-text); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 4.8vw, 3.5rem); letter-spacing: -.02em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.01em; }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1em; }
+b { font-weight: 600; }
+.fine { font-size: .88rem; color: var(--muted); }
+
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.narrow { width: min(760px, 100% - 40px); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: .75em 1.3em;
+  border-radius: 999px;
+  background: var(--accent); color: #fff;
+  border: 2px solid var(--accent);
+  font-weight: 600; text-decoration: none; white-space: nowrap;
+  transition: background .15s, border-color .15s;
+}
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-small { padding: .4em 1.05em; font-size: .94rem; }
+.btn-big { padding: .85em 1.6em; font-size: 1.06rem; }
+.btn-ghost { background: transparent; color: var(--text); border-color: color-mix(in srgb, var(--text) 25%, transparent); }
+.btn-ghost:hover { background: transparent; border-color: var(--text); }
+
+/* Top bar */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-row { display: flex; align-items: center; gap: 24px; height: 64px; }
+.nav-row > * { flex: none; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.15rem; }
+.nav nav { display: flex; gap: 24px; margin-left: auto; }
+.nav nav a { color: var(--muted); text-decoration: none; font-size: .96rem; }
+.nav nav a:hover { color: var(--text); }
+.menu-btn { display: none; place-items: center; width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 10px; background: none; color: var(--text); cursor: pointer; }
+.menu-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.menu-btn .i-close, .nav.open .menu-btn .i-open { display: none; }
+.nav.open .menu-btn .i-close { display: block; }
+
+/* A picture from the Pi, in the dark edge of a small display. */
+.screen {
+  width: 100%; height: auto;
+  border: 8px solid #17191a; border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* Hero */
+.hero { padding: 80px 0 88px; background: linear-gradient(200deg, var(--warm), transparent 62%), var(--bg); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 56px; align-items: center; }
+.hero .screen { border-width: 12px; border-radius: 22px; }
+.lead { font-size: 1.17rem; color: var(--muted); max-width: 32em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 18px; }
+
+.section { padding: 88px 0; border-top: 1px solid var(--line); }
+.alt { background: var(--bg-alt); }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; margin: 36px 0 0; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps .screen { margin-bottom: 22px; }
+.steps h3::before { content: counter(step) ". "; color: var(--accent-text); }
+.steps p, .grid p { color: var(--muted); margin: 0; }
+.steps b { color: var(--text); }
+
+.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.split p { color: var(--muted); font-size: 1.06rem; }
+.split b { color: var(--text); }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 36px; list-style: none; margin: 36px 0 0; padding: 0; }
+.grid svg { width: 28px; height: 28px; margin-bottom: 14px; fill: none; stroke: var(--accent-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.grid h3 { margin-bottom: .3em; }
+
+/* Download */
+.get {
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; margin-top: 28px; padding: 36px;
+  background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.get ul { margin: 0 0 24px; padding-left: 1.2em; color: var(--muted); }
+.get ul li { margin-bottom: .4em; }
+.get .fine { margin: 12px 0 0; }
+.todo { display: grid; gap: 18px; align-content: start; list-style: none; margin: 0; padding: 0; counter-reset: todo; }
+.todo li { position: relative; padding-left: 46px; color: var(--muted); counter-increment: todo; }
+.todo b { color: var(--text); }
+.todo li::before {
+  content: counter(todo);
+  position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: .9rem;
+}
+
+/* Questions */
+details { border-bottom: 1px solid var(--line); }
+details:first-of-type { margin-top: 28px; border-top: 1px solid var(--line); }
+summary { position: relative; padding: 18px 36px 18px 0; font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 4px; top: 13px; font-size: 1.4rem; font-weight: 400; color: var(--accent-text); transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--muted); padding-right: 36px; }
+details b { color: var(--text); }
+code { padding: .1em .4em; border-radius: 5px; background: var(--bg-alt); border: 1px solid var(--line); color: var(--text); font: .9em "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; }
+
+.foot { padding: 36px 0; border-top: 1px solid var(--line); background: var(--bg-alt); }
+.foot-row { display: grid; gap: 10px; }
+.foot p { margin: 0; color: var(--muted); font-size: .92rem; }
+.foot .brand { justify-self: start; }
+
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 6px; }
+.btn:focus-visible { border-radius: 999px; }
+
+@media (max-width: 900px) {
+  .hero { padding: 48px 0 64px; }
+  .hero-grid, .split { grid-template-columns: 1fr; gap: 40px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .get { grid-template-columns: 1fr; gap: 32px; }
+}
+/* Narrow screens: the menu moves behind the menu button (menu.js). */
+@media (max-width: 820px) {
+  .nav nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; margin: 0; padding: 6px 20px 14px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .nav.open nav { display: flex; }
+  .nav nav a { padding: 13px 4px; font-size: 1.05rem; color: var(--text); }
+  .nav nav a + a { border-top: 1px solid var(--line); }
+  .menu-btn { display: inline-grid; }
+  .menu-btn[hidden] { display: none; }
+  .nav .btn { margin-left: auto; }
+}
+@media (max-width: 680px) {
+  .section { padding: 60px 0; }
+  .steps, .grid { grid-template-columns: 1fr; }
+  .steps { gap: 44px; }
+  .grid { gap: 32px; }
+  .get { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  summary::after, .btn { transition: none; }
+}

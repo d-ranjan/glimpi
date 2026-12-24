@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glimpi: a screenshot app for Raspberry Pi OS</title>
+  <meta name="description" content="Take a picture of the whole screen, one window or any part of it on your Raspberry Pi. Free, made for small screens, and installed with a double-click.">
+  <meta name="theme-color" content="#1f7c78">
+  <meta property="og:title" content="Glimpi">
+  <meta property="og:description" content="Screenshots for Raspberry Pi OS. Free, made for small screens, installed with a double-click.">
+  <meta property="og:url" content="https://glimpi.drhost.in/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Glimpi">
+  <meta property="og:image" content="https://glimpi.drhost.in/share/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Glimpi panel over a drawn sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="canonical" href="https://glimpi.drhost.in/">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Glimpi","description":"A small, friendly screenshot app for Raspberry Pi OS","url":"https://glimpi.drhost.in/","applicationCategory":"UtilitiesApplication","operatingSystem":"Raspberry Pi OS (64-bit, Debian 13)","softwareVersion":"0.1.0","downloadUrl":"https://github.com/d-ranjan/glimpi/releases/download/v0.1.0/Glimpi-0.1.0.zip","license":"https://www.gnu.org/licenses/gpl-3.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top" aria-label="Glimpi home">
+      <img src="logo.svg" alt="" width="34" height="34">
+      <span>Glimpi</span>
+    </a>
+    <nav id="site-menu" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/d-ranjan/glimpi">GitHub</a>
+    </nav>
+    <a class="btn btn-small" href="#download">Download</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="site-menu" aria-expanded="false" hidden>
+      <svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Screenshots for your Raspberry Pi.</h1>
+        <p class="lead">Drag a box around the part you want, pick one window, or take the whole screen. Glimpi saves the picture and shows it to you straight away.</p>
+        <p class="cta">
+          <a class="btn btn-big" href="https://github.com/d-ranjan/glimpi/releases/download/v0.1.0/Glimpi-0.1.0.zip">Download Glimpi</a>
+          <a class="btn btn-big btn-ghost" href="#download">How to install</a>
+        </p>
+        <p class="fine">Version 0.1.0 · 64-bit Raspberry Pi OS (Trixie) · Free and open source</p>
+      </div>
+      <img class="screen" src="img/panel.png" width="800" height="480" alt="The Glimpi panel: its name with settings and close buttons on top, then Area, Window and Whole screen, and below them a round button with a clock on its left and a mouse pointer on its right">
+    </div>
+  </section>
+
+  <section id="how" class="section alt">
+    <div class="wrap">
+      <h2>Three steps to a picture</h2>
+      <ol class="steps">
+        <li>
+          <img class="screen" src="img/buttons.png" width="400" height="240" loading="lazy" alt="Close-up of the Glimpi panel with Area chosen">
+          <h3>Press the round button</h3>
+          <p>Choose <b>Area</b>, <b>Window</b> or <b>Whole screen</b> first. Glimpi hides itself, so it's never in your picture.</p>
+        </li>
+        <li>
+          <img class="screen" src="img/area.png" width="800" height="480" loading="lazy" alt="A box dragged around a hot-air balloon and the sun, with the rest of the screen darkened">
+          <h3>Drag a box</h3>
+          <p>Whatever is inside the box becomes the picture. Click without dragging to cancel.</p>
+        </li>
+        <li>
+          <img class="screen" src="img/result.png" width="800" height="480" loading="lazy" alt="The finished picture with the buttons Take another, Open folder and Delete">
+          <h3>See it right away</h3>
+          <p>It's already saved. Take another, open the folder, or delete it if it didn't work out.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="window" class="section">
+    <div class="wrap split">
+      <img class="screen" src="img/window.png" width="800" height="480" loading="lazy" alt="Glimpi asking Which window, with small pictures of three open windows">
+      <div>
+        <h2>Just one window</h2>
+        <p>Choose <b>Window</b>, and Glimpi shows you everything that's open. Click the one you want, even if it's hidden behind the others or minimised.</p>
+        <p>You get what's inside the window, without the title bar on top. If you want that too, use <b>Area</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section alt">
+    <div class="wrap">
+      <h2>Small, but it has what you need</h2>
+      <ul class="grid">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/></svg>
+          <h3>Time to get ready</h3>
+          <p>Wait 5 or 10 seconds before the picture, for example to open a menu first.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500v15l4-4 2.500 6 2.500-1-2.500-6H18z"/></svg>
+          <h3>With or without the pointer</h3>
+          <p>Show the mouse pointer in area and whole-screen pictures when you're explaining something.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 20.500h6"/></svg>
+          <h3>Fits small screens</h3>
+          <p>Every window is made for an 800×480 display, with big buttons that are easy to hit.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 7a2 2 0 0 1 2-2h4l2 2.500h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
+          <h3>Saved where you want</h3>
+          <p>Pictures go to Pictures → Screenshots, named by date and time. You can choose another folder in the settings.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 12.500h9l1-12.500"/></svg>
+          <h3>Mistakes are fine</h3>
+          <p>Deleted pictures go to the trash, so you can still get them back.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg>
+          <h3>Stays on your Pi</h3>
+          <p>No account and no uploads. Glimpi never uses the internet.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="download" class="section">
+    <div class="wrap">
+      <h2>Get Glimpi</h2>
+      <div class="get">
+        <div>
+          <h3>What you need</h3>
+          <ul>
+            <li>A Raspberry Pi with the 64-bit Raspberry Pi OS and its normal desktop</li>
+            <li>The Trixie version (Debian 13). Older versions won't run it.</li>
+            <li>That's all. You won't need a password or the terminal.</li>
+          </ul>
+          <a class="btn" href="https://github.com/d-ranjan/glimpi/releases/download/v0.1.0/Glimpi-0.1.0.zip">Download Glimpi</a>
+          <p class="fine">Glimpi-0.1.0.zip · 9 MB · tested on a Raspberry Pi 4</p>
+        </div>
+        <ol class="todo">
+          <li>Download the file on your Pi, or bring it over on a USB stick.</li>
+          <li>In the file manager, right-click it and choose <b>Extract Here</b>.</li>
+          <li>Open the new <b>Glimpi</b> folder and double-click <b>Install Glimpi</b>. If the Pi asks what to do, choose <b>Execute</b>.</li>
+          <li>Click <b>Install</b>. Glimpi is now in the menu, under Accessories.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section alt">
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      <details>
+        <summary>Doesn't Raspberry Pi OS already take screenshots?</summary>
+        <p>Newer versions do, when you press the Print key on a keyboard. Glimpi is for when you'd rather click: you can choose an area, a window or a delay, see the picture, and delete it if it's not right. The built-in tool can also copy a picture to the clipboard, which Glimpi can't do yet. You can use both.</p>
+      </details>
+      <details>
+        <summary>How do I update it?</summary>
+        <p>Open the settings, with the gear button at the top of Glimpi, to see the version you have. If there's a newer one here, download it and install it the same way. The button will say <b>Update</b>.</p>
+      </details>
+      <details>
+        <summary>How do I remove it?</summary>
+        <p>Choose <b>Remove Glimpi</b> in the menu, under Preferences. Your pictures stay.</p>
+      </details>
+      <details>
+        <summary>Can it always start the way I like?</summary>
+        <p>Yes. In the settings you can choose what Glimpi starts with: area, window or whole screen, how long to wait, and whether to show the pointer.</p>
+      </details>
+      <details>
+        <summary>How do I check which version of Raspberry Pi OS I have?</summary>
+        <p>Open the terminal, type <code>cat /etc/os-release</code> and press Enter. The first line should say <b>trixie</b>. Then type <code>getconf LONG_BIT</code>, which should answer <b>64</b>.</p>
+      </details>
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes. Glimpi is free software under the GNU General Public License v3, with no ads. The code is on <a href="https://github.com/d-ranjan/glimpi">GitHub</a>.</p>
+      </details>
+      <details>
+        <summary>Something doesn't work. Where can I say so?</summary>
+        <p>Please <a href="https://github.com/d-ranjan/glimpi/issues">tell us on GitHub</a>, with your Pi's model and what happened.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="brand" href="#top"><img src="logo.svg" alt="" width="28" height="28"><span>Glimpi</span></a>
+    <p>Free software under the GNU GPL v3 · <a href="https://github.com/d-ranjan/glimpi">Source code</a> · Made with <a href="https://slint.dev">Slint</a> · Also try <a href="https://wireferry.drhost.in/">WireFerry</a>, for sending files between your devices</p>
+    <p class="fine">Raspberry Pi is a trademark of Raspberry Pi Ltd. Glimpi is not made or endorsed by them.</p>
+  </div>
+</footer>
+
+<script src="menu.js" defer></script>
+</body>
+</html>
