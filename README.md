@@ -1,6 +1,6 @@
 # Glimpi
 
-A small, friendly screenshot app for Raspberry Pi OS: [glimpi.drhost.in](https://glimpi.drhost.in). It fits small screens (800×480 and up) and installs with a double-click, without a password.
+A small, friendly screenshot app for Raspberry Pi OS: [glimpi.drhost.in](https://glimpi.drhost.in). It fits small screens (800×480 and up) and installs with a double-click.
 
 | Take a picture | See the result | Set it up your way |
 |---|---|---|
