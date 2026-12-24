@@ -4,6 +4,7 @@
   --accent: #1f7c78;
   --accent-hover: #176460;
   --accent-text: #1a6e6a;
+  --accent-soft: #dcefed;
   --warm: #fbe3cf;
   --bg: #ffffff;
   --bg-alt: #f8f6f3;
@@ -19,6 +20,7 @@
     --accent: #26807c;
     --accent-hover: #2f8f8b;
     --accent-text: #7fd1cb;
+    --accent-soft: #1d3b3a;
     --warm: #3d2a26;
     --bg: #141819;
     --bg-alt: #1a1f20;
@@ -51,9 +53,12 @@ b { font-weight: 600; }
 .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
 .narrow { width: min(760px, 100% - 40px); }
 
+/* Icons drawn with lines. */
+.btn svg, .tags svg, .ico svg, .needs svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Buttons */
 .btn {
-  display: inline-block;
+  display: inline-flex; align-items: center; gap: .55em;
   padding: .75em 1.3em;
   border-radius: 999px;
   background: var(--accent); color: #fff;
@@ -62,6 +67,7 @@ b { font-weight: 600; }
   transition: background .15s, border-color .15s;
 }
 .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn svg { width: 1.2em; height: 1.2em; }
 .btn-small { padding: .4em 1.05em; font-size: .94rem; }
 .btn-big { padding: .85em 1.6em; font-size: 1.06rem; }
 .btn-ghost { background: transparent; color: var(--text); border-color: color-mix(in srgb, var(--text) 25%, transparent); }
@@ -79,6 +85,8 @@ b { font-weight: 600; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.15rem; }
 .nav nav { display: flex; gap: 24px; margin-left: auto; }
 .nav nav a { color: var(--muted); text-decoration: none; font-size: .96rem; }
+.nav nav a.gh { display: inline-flex; align-items: center; gap: 6px; }
+.nav nav a.gh svg { width: 17px; height: 17px; fill: currentColor; }
 .nav nav a:hover { color: var(--text); }
 .menu-btn { display: none; place-items: center; width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 10px; background: none; color: var(--text); cursor: pointer; }
 .menu-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
@@ -96,8 +104,13 @@ b { font-weight: 600; }
 .hero { padding: 80px 0 88px; background: linear-gradient(200deg, var(--warm), transparent 62%), var(--bg); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 56px; align-items: center; }
 .hero .screen { border-width: 12px; border-radius: 22px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--accent-text); font-weight: 600; font-size: .9rem; }
+.tags span { display: inline-flex; align-items: center; gap: 7px; }
+.tags svg { width: 17px; height: 17px; }
 .lead { font-size: 1.17rem; color: var(--muted); max-width: 32em; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 18px; }
+.support-link { white-space: nowrap; }
+.support-link svg { display: inline-block; width: 1em; height: 1em; margin-right: 4px; fill: #e0245e; vertical-align: -.12em; }
 
 .section { padding: 88px 0; border-top: 1px solid var(--line); }
 .alt { background: var(--bg-alt); }
@@ -114,7 +127,8 @@ b { font-weight: 600; }
 .split b { color: var(--text); }
 
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 36px; list-style: none; margin: 36px 0 0; padding: 0; }
-.grid svg { width: 28px; height: 28px; margin-bottom: 14px; fill: none; stroke: var(--accent-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ico { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); }
+.ico svg { width: 24px; height: 24px; stroke-width: 1.8; }
 .grid h3 { margin-bottom: .3em; }
 
 /* Download */
@@ -122,8 +136,9 @@ b { font-weight: 600; }
   display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; margin-top: 28px; padding: 36px;
   background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius);
 }
-.get ul { margin: 0 0 24px; padding-left: 1.2em; color: var(--muted); }
-.get ul li { margin-bottom: .4em; }
+.needs { list-style: none; margin: 0 0 24px; padding: 0; color: var(--muted); }
+.needs li { display: flex; gap: 10px; margin-bottom: .5em; }
+.needs svg { width: 20px; height: 20px; margin-top: 3px; stroke-width: 1.8; color: var(--accent-text); }
 .get .fine { margin: 12px 0 0; }
 .todo { display: grid; gap: 18px; align-content: start; list-style: none; margin: 0; padding: 0; counter-reset: todo; }
 .todo li { position: relative; padding-left: 46px; color: var(--muted); counter-increment: todo; }
