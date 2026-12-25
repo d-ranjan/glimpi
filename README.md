@@ -8,7 +8,7 @@ A small screenshot app for Raspberry Pi OS. Take an area, one window or the whol
 
 ## Install
 
-You need the 64-bit Raspberry Pi OS, version Trixie. Tested on a Raspberry Pi 4.
+You need the 64-bit Raspberry Pi OS, version Trixie. Tested on a Raspberry Pi 3B+ and 4.
 
 1. Download the ZIP from [glimpi.drhost.in](https://glimpi.drhost.in), right-click it and choose **Extract Here**.
 2. Open the new **Glimpi** folder and double-click **Install Glimpi**. If the Pi asks what to do, choose **Execute**.

@@ -16,7 +16,7 @@ Pictures are saved in `Pictures/Screenshots`, unless you choose another folder, 
 
 The 64-bit Raspberry Pi OS, version Trixie (Debian 13), with its normal desktop (labwc on Wayland), and these tools: `grim`, `slurp`, `gio`, `xdg-open` and `xdg-user-dir`. The installer says so if one is missing. Choosing another folder also needs `zenity`, which Raspberry Pi OS has.
 
-Older versions of Raspberry Pi OS can't run it: the app needs glibc 2.39. Tested on a Raspberry Pi 4.
+Older versions of Raspberry Pi OS can't run it: the app needs glibc 2.39. Tested on a Raspberry Pi 3B+ and 4.
 
 ## Update and remove
 
